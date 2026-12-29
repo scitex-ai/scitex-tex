@@ -39,12 +39,34 @@
 ## Quick Start
 
 ```python
+from scitex_tex import export_tex
+
+document = {
+    "metadata": {"title": "Practice measurements"},
+    "blocks": [
+        {"type": "heading", "level": 1, "text": "Methods"},
+        {"type": "paragraph", "text": "Record the signal in millivolts."},
+    ],
+}
+path = export_tex(document, "practice.tex")
+print(path.name)
+```
+
+It prints:
+
+```text
+practice.tex
+```
+
+### More functions
+
+```python
 import scitex_tex as tx
 
-# Convert a SciTeX-style writer doc → .tex
+# doc: a document dict with metadata and blocks, as above.
 tx.export_tex(doc, "manuscript.tex")
 
-# Compile .tex → .pdf (returns CompileResult)
+# Compile .tex → .pdf (returns CompileResult; needs a local TeX engine)
 result = tx.compile_tex("manuscript.tex")
 
 # Render LaTeX snippets to a matplotlib Figure
